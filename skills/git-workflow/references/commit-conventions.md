@@ -212,13 +212,13 @@ git log -1 --format=%B | git interpret-trailers --parse --no-divider | grep -c '
 **Replacing a sign-off someone else wrote needs a trailer, not `--signoff`.** `--signoff` only appends: amending with `-s` a commit that an agent identity signed off keeps the agent's line next to the person's. When the agent's sign-off is the last `Signed-off-by:`, `trailer.ifexists=replace` swaps it, and `--reset-author` makes the person the author too, because the DCO check wants a sign-off whose email matches the commit author. Set `user.name` and `user.email` to the person first; the trailer must carry the same name and email:
 
 ```bash
-git -c trailer.ifexists=replace commit --amend --no-edit --reset-author -S \
+git -c trailer.ifexists=replace commit --amend --only --no-edit --reset-author -S \
   --trailer 'Signed-off-by: Firstname Lastname <you@example.com>'
-# every commit of a branch:
-git rebase -x "git -c trailer.ifexists=replace commit --amend --no-edit --reset-author -S --trailer 'Signed-off-by: Firstname Lastname <you@example.com>'" origin/main
+# every commit of a linear branch (rebase -x drops merge commits; `git rev-list --merges origin/main..HEAD` must print nothing):
+git rebase -x "git -c trailer.ifexists=replace commit --amend --only --no-edit --reset-author -S --trailer 'Signed-off-by: Firstname Lastname <you@example.com>'" origin/main
 ```
 
-`replace` removes only the **last** `Signed-off-by:` and writes the new one at the end of the trailer block. Measured with git 2.56.1: an agent sign-off as the only one → the new name; `Human`, `Agent`, `Assisted-by:` → `Human`, `Assisted-by:`, new name; a commit already amended with `-s`, whose last sign-off is the person's, keeps the agent's line. So run it on the commits as the agent left them. When the agent's line is not the last sign-off, reword the message without it (`git commit --amend -F <file>`). Before pushing, read the trailers and the author of each commit (`git log --format='%an <%ae>%n%(trailers:key=Signed-off-by)' origin/main..HEAD`).
+`replace` removes only the **last** `Signed-off-by:` and writes the new one at the end of the trailer block. Measured with git 2.56.1: an agent sign-off as the only one → the new name; `Human`, `Agent`, `Assisted-by:` → `Human`, `Assisted-by:`, new name; a commit already amended with `-s`, whose last sign-off is the person's, keeps the agent's line. So run it on the commits as the agent left them. `--only` keeps anything staged out of the amend. When the agent's line is not the last sign-off, `replace` cannot remove it: stop on each such commit with a rebase `edit`, amend it with `git commit --amend --only --reset-author -S -F <file>`, where the file keeps the person's sign-off and drops the agent's, and continue the rebase. Before pushing, read the trailers and the author of each commit (`git log --format='%an <%ae>%n%(trailers:key=Signed-off-by)' origin/main..HEAD`).
 
 **Sign-off identity must match `git config user.{name,email}`.** Mismatched identities fail the DCO check with an unhelpful "signoff required" error. Validate before the first commit in a new worktree — and specifically check that the values are not swapped (an email address in `user.name` is a silent misconfiguration that produces a malformed `Signed-off-by:` trailer):
 
