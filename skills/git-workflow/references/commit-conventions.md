@@ -209,6 +209,17 @@ git log -1 --format=%B | git interpret-trailers --parse --no-divider | grep -c '
 
 **The other direction: `--amend -F` without `-s` drops the sign-off.** `-F` replaces the whole message, so a `Signed-off-by:` the old message carried is gone unless the new file carries it or `-s` is repeated. Nothing reports the loss: the amend succeeds, a local pipeline without a DCO check stays green, and the commit lands without the trailer. Measured with git 2.56.1: a signed-off commit amended with `git commit --amend -F msg.txt`, where `msg.txt` has no trailer, has zero `Signed-off-by:` lines; the same amend with `-s` has one. So the message file decides which form is right — a `Signed-off-by:` line in the file, amend without `-s`; none in the file (other trailers such as `Assisted-by:` do not count), amend with `-s` — and the count above must print `1` before every push of an amended commit.
 
+**Replacing a sign-off someone else wrote needs a trailer, not `--signoff`.** `--signoff` only appends: a commit signed off as `KOH Coding Agent` and amended with `-s` by Ole carries both lines, and the agent identity stays in the DCO record. To swap it, let `trailer.ifexists=replace` remove it:
+
+```bash
+git -c trailer.ifexists=replace commit --amend --no-edit -S \
+  --trailer 'Signed-off-by: Firstname Lastname <you@example.com>'
+# every commit of a branch:
+git rebase -x "git -c trailer.ifexists=replace commit --amend --no-edit -S --trailer 'Signed-off-by: Firstname Lastname <you@example.com>'" origin/main
+```
+
+`replace` removes only the **last** `Signed-off-by:` and writes the new one at the end of the trailer block. Measured with git 2.56.1: one agent sign-off → one line, the new name; `Human`, `KOH Coding Agent`, `Assisted-by:` → `Human`, `Assisted-by:`, new name. With more than one sign-off, list them with the count command above before pushing and remove any other by rewording.
+
 **Sign-off identity must match `git config user.{name,email}`.** Mismatched identities fail the DCO check with an unhelpful "signoff required" error. Validate before the first commit in a new worktree — and specifically check that the values are not swapped (an email address in `user.name` is a silent misconfiguration that produces a malformed `Signed-off-by:` trailer):
 
 ```bash
