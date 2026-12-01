@@ -961,6 +961,32 @@ Neither is worth a second attempt with the same shape, and they fail for
 different reasons: the first names a JSON field that does not exist, the second
 combines a flag with an argument it is not valid alongside.
 
+### `gh` 2.106 adds a `hint:` block on stderr, and a merged stream captures it
+
+`gh` 2.106.0 can print a multi-line block after `gh pr create` and after some
+`gh pr view` calls (not every call). It starts with `hint: if you need to wait
+for this pull request to be reviewed, merged, or closed` and suggests
+`gh event listen`. The block goes to stderr, so `$(gh …)` in a shell does not
+capture it. A harness that merges stderr into stdout (`2>&1`, the Claude Code
+REPL's `$`) captures it into the value: a PR URL or head SHA then carries
+several more lines, a `startsWith` check on the SHA fails, and a body or comment built
+from that output publishes the hint. Observed on netresearch/t3x-nr-llm between
+2026-11-28 and 2026-12-01: a review comment and PR bodies had to be edited, and
+a merge step skipped a clean PR because the head SHA it compared started with
+the hint.
+
+Capture a value from `gh` with stderr sent to its own file, so a failure keeps
+its message, and reject an empty value:
+
+```bash
+err=$(mktemp)
+url=$(gh pr create --draft --fill 2>"$err") || { cat "$err"; exit 1; }
+[ -n "$url" ] || { echo "gh returned no URL"; cat "$err"; exit 1; }
+```
+
+Before posting text that passed through `gh` output, refuse it when a line
+starts with `hint:`.
+
 ### The quotas are session-shared pools — act, don't re-preflight
 
 Every `gh` call in a session draws from a shared pool — REST 5,000/h and
@@ -1266,6 +1292,13 @@ gh pr view "$PR" --json body --jq .body \
 Observed on a PR whose body stayed accurate through three force-pushes and then
 went stale the moment it was marked ready — the one change that did not involve
 writing a diff.
+
+An edit of the body or the title is also an event. A workflow whose
+`pull_request` trigger lists `edited` runs again on every such edit, and while
+it runs the gate reads it as pending. On netresearch/t3x-nr-llm, `pr-merge.sh`
+refused a green PR right after a body update because `Release version`
+(`types: [opened, synchronize, reopened, edited]`) had started again. Finish body
+edits before the last gate read, or wait for those checks once more.
 
 ### Write the body in its own tool call, after the push
 
