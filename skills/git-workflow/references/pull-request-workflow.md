@@ -975,8 +975,17 @@ from that output publishes the hint. Observed on netresearch/t3x-nr-llm between
 a merge step skipped a clean PR because the head SHA it compared started with
 the hint.
 
-Capture a value from `gh` with `2>/dev/null`. Before posting text that passed
-through `gh` output, refuse it when a line starts with `hint:`.
+Capture a value from `gh` with stderr sent to its own file, so a failure keeps
+its message, and reject an empty value:
+
+```bash
+err=$(mktemp)
+url=$(gh pr create --draft --fill 2>"$err") || { cat "$err"; exit 1; }
+[ -n "$url" ] || { echo "gh returned no URL"; cat "$err"; exit 1; }
+```
+
+Before posting text that passed through `gh` output, refuse it when a line
+starts with `hint:`.
 
 ### The quotas are session-shared pools — act, don't re-preflight
 
