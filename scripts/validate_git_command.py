@@ -20,6 +20,7 @@ import sys
 import tempfile
 import time
 import urllib.parse
+from typing import NotRequired, TypedDict
 
 # Enough of a body to count wrapped lines in; a cap so an accidentally huge
 # file cannot stall the hook.
@@ -30,8 +31,15 @@ CONVENTIONAL_COMMIT_PATTERN = (
     r"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?:\s.+"
 )
 
+
+class Check(TypedDict):
+    pattern: str
+    check: str
+    extract_group: NotRequired[int]
+
+
 # Git command patterns to check
-CHECKS = [
+CHECKS: list[Check] = [
     {
         "pattern": r'git\s+commit\s+.*-m\s*["\']([^"\']+)["\']',
         "check": "conventional_commit",

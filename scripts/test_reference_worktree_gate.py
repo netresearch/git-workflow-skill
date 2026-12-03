@@ -22,6 +22,8 @@ def load(root: str):
     spec = importlib.util.spec_from_file_location(
         "gate", os.path.join(HERE, "reference-worktree-gate.py")
     )
+    if spec is None or spec.loader is None:
+        raise ImportError("cannot load reference-worktree-gate.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

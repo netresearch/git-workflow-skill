@@ -1,0 +1,7 @@
+# Configuration for the ty type checker (https://docs.astral.sh/ty/).
+# CI runs `uvx ty check` from the repository root through the shared
+# validate.yml workflow of netresearch/skill-repo-skill.
+
+[environment]
+# The scripts declare requires-python = ">=3.11" (PEP 723).
+python-version = "3.11"
