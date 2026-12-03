@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # A push can land on the branch while the pull request keeps showing the old
 # head: GitHub accepted the ref update but never processed it for the PR, and
 # no workflow ran for the new commit. pr-status.sh then judged the OLD head and

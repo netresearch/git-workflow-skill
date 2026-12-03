@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # --watch must not return `merge` on the read where a queued PR has just left
 # the merge queue but still reads OPEN. Observed on
 # netresearch/typo3-ai-edition#13 (2026-11-22): four `waiting: already in the

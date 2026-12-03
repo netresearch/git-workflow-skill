@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test: --watch must wait for the GraphQL rate-limit reset when the
 # gate read failed on a rate limit, instead of retrying every interval.
 #

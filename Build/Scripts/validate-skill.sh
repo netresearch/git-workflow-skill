@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # validate-skill.sh - Validate Netresearch skill repository structure
 # Usage: ./validate-skill.sh [repo-root-path]
 #
@@ -240,11 +240,15 @@ for path in data.get('skills', []):
     AUTHOR_URL=$(python3 -c "import json; print(json.load(open('$PLUGIN_FILE')).get('author',{}).get('url',''))" 2>/dev/null || echo "")
     if [[ -n "$AUTHOR_URL" ]]; then
         AUTHOR_URL_CLEAN="${AUTHOR_URL%/}"
-        if [[ "$AUTHOR_URL_CLEAN" == "https://www.netresearch.de" ]]; then
-            success "plugin.json author.url is correct"
-        else
-            error "plugin.json author.url must be https://www.netresearch.de (got: $AUTHOR_URL)"
-        fi
+        # Netresearch DTT GmbH was renamed Lufox Digital GmbH. Both URLs pass
+        # until every skill repository carries the new one (same rule as
+        # skill-repo-skill v4.5.0).
+        case "$AUTHOR_URL_CLEAN" in
+            https://www.lufox.de|https://www.netresearch.de)
+                success "plugin.json author.url is correct" ;;
+            *)
+                error "plugin.json author.url must be https://www.lufox.de or https://www.netresearch.de (got: $AUTHOR_URL)" ;;
+        esac
     fi
 else
     error ".claude-plugin/plugin.json not found"
@@ -252,10 +256,11 @@ fi
 
 # --- README.md quality checks (warnings only) ---
 if [[ -f "$REPO_DIR/README.md" ]]; then
-    if grep -q "Netresearch" "$REPO_DIR/README.md"; then
-        success "README.md contains Netresearch reference"
+    # Either company name passes while the fleet moves from Netresearch to Lufox.
+    if grep -qE "Lufox|Netresearch" "$REPO_DIR/README.md"; then
+        success "README.md names the company (Lufox or Netresearch)"
     else
-        warning "README.md should contain Netresearch credits"
+        warning "README.md should contain Lufox credits"
     fi
     if grep -qi "## Installation" "$REPO_DIR/README.md"; then
         success "README.md has Installation section"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # A passed SonarCloud Quality Gate can still list new issues: the default gate
 # fails on ratings, coverage and duplication, not on the issue count. On
 # netresearch/data-tools-skill#97 the comment read "Quality Gate passed" with

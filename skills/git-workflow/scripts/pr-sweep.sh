@@ -54,7 +54,7 @@
 # their last action are printed).
 
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 set -euo pipefail
 

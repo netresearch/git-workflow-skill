@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Test: pr-status.sh --threads lists every unresolved review thread, readable.
 #
 # Reading open threads used to mean a hand-written GraphQL query and a body

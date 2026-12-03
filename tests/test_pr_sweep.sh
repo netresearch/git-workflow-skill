@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test: pr-sweep.sh stops on every action it does not handle.
 #
 # Hand-written sweep drivers dispatched on a few `NEXT:` values and sent the

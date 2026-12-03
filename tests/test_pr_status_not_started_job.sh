@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test: a job that never got a runner is named apart from a failure.
 #
 # A queued job whose runner GitHub could not acquire is concluded FAILURE with

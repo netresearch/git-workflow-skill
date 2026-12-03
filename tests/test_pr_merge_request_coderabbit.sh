@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # pr-merge.sh --wait --request-coderabbit: a head CodeRabbit refused as rate
 # limited is requested again once, after the reset its notice names.
 #

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # A status rollup can exceed one GraphQL page. Its tail belongs to the same
 # immutable commit, and an incomplete or drifting collection is not a gate.
 set -euo pipefail

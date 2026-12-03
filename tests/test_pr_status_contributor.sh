@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test: a contributor with READ or TRIAGE access to the base
 # repository can neither review into the gate, request reviewers, approve
 # workflow runs, nor merge. Once their own work is done (green checks, no

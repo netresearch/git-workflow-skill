@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test (#439): a cancelled check-run row whose workflow has a NEWER,
 # unfinished run on the same head must not be answered with "re-run".
 #

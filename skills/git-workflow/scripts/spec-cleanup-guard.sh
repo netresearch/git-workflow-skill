@@ -26,7 +26,7 @@
 # baked-in defaults below apply.
 
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 set -euo pipefail
 

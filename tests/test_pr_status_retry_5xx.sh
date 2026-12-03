@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # A GraphQL read GitHub answers with a 5xx is repeated up to two times; any
 # other failure is reported after one call. Nine single-shot reads of one
 # session failed on "gh: HTTP 502" and worked when repeated by hand.

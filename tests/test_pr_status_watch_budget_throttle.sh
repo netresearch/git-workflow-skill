@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # --watch must slow down while the GraphQL budget runs low, before it is spent.
 # One gate read costs about 4 points (measured 2026-11-23), and every session
 # of the same user shares one budget of 5000 points per hour, so several

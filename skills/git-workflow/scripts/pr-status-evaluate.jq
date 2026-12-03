@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # The jq program of evaluate() in pr-status.sh, kept in a file because
 # Windows caps a whole command line at 32767 characters and this program
 # alone is longer (#395). The payloads arrive on stdin as four JSON

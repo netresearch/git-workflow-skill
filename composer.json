@@ -1,6 +1,6 @@
 {
     "name": "netresearch/git-workflow-skill",
-    "description": "Netresearch AI skill for Git branching strategies, Conventional Commits and CI/CD pipelines",
+    "description": "Lufox AI skill for Git branching strategies, Conventional Commits and CI/CD pipelines",
     "replace": {
         "netresearch/agent-git-workflow": "self.version"
     },
@@ -8,8 +8,8 @@
     "license": "(MIT AND CC-BY-SA-4.0)",
     "authors": [
         {
-            "name": "Netresearch DTT GmbH",
-            "homepage": "https://www.netresearch.de/",
+            "name": "Lufox Digital GmbH",
+            "homepage": "https://www.lufox.de/",
             "role": "Manufacturer"
         }
     ],
