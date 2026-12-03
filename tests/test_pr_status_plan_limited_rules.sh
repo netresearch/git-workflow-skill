@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test: a private repository on a plan without branch rules is not
 # an unreadable gate.
 #

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test for #496: pr-merge.sh --wait must wait on a waiting gate step.
 #
 # With --wait, pr-merge.sh used to exit 1 at once whenever pr-status.sh answered

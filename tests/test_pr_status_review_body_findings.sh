@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # CodeRabbit puts some findings into the BODY of a review, under a collapsible
 # section summarised "Additional comments: N", instead of into a thread. They
 # never become reviewThreads, so pr-status.sh printed "threads: 0 unresolved"

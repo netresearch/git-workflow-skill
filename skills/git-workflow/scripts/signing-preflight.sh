@@ -31,7 +31,7 @@
 #   3  USAGE        — not a git repository / bad arguments
 
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 set -uo pipefail
 

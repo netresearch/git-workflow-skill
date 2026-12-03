@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # pr-status.sh reads a GitLab merge request (#331): -R host/group/project <iid>,
 # evaluated by pr-status-gitlab.jq.
 #

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # A merge-queue entry can stay in AWAITING_CHECKS although every merge_group
 # run of its queue commit has completed green. Measured on
 # netresearch/t3x-nr-image-optimize#238 (2026-11-04): enqueued 10:55:24Z, the

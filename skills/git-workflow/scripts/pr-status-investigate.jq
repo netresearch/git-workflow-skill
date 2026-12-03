@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # The jq program of investigate_evidence() in pr-status.sh, kept in a
 # file for the same reason as pr-status-evaluate.jq (#395).
     [inputs] as $in
