@@ -55,7 +55,7 @@ export STUB_VIEW="$STUB_DIR/view.json" STUB_GRAPHQL="$STUB_DIR/graphql.json"
 
 # gate <mergeStateStatus> <unresolved-threads> <command>  → prints the decision
 gate() {
-    printf '{"mergeStateStatus":"%s","url":"https://github.com/netresearch/git-workflow-skill/pull/163"}\n' "$1" > "$STUB_VIEW"
+    printf '{"mergeStateStatus":"%s","url":"https://github.com/lufox-digital/git-workflow-skill/pull/163"}\n' "$1" > "$STUB_VIEW"
     local nodes=""
     [ "$2" -gt 0 ] && nodes='{"isResolved":false}'
     printf '{"data":{"repository":{"pullRequest":{"reviewThreads":{"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[%s]}}}}}\n' "$nodes" > "$STUB_GRAPHQL"

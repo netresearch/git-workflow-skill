@@ -272,7 +272,7 @@ gh api "repos/$R/check-runs/$JOB/annotations" --paginate \
 ```
 
 Measured on 2026-11-26 on
-[netresearch/t3x-nr-passkeys-be#212](https://github.com/lufox-digital/t3x-nr-passkeys-be/pull/212):
+[lufox-digital/t3x-nr-passkeys-be#212](https://github.com/lufox-digital/t3x-nr-passkeys-be/pull/212):
 for the PHPStan cells it returned `Attribute class … does not exist` with file
 and line, while `gh run view --log-failed` still answered `still in progress`.
 A step that only exits non-zero leaves just `Process completed with exit code
