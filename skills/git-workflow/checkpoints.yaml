@@ -99,7 +99,7 @@ mechanical:
   # === CODEOWNERS ===
   # GitHub looks for CODEOWNERS in this order: .github/CODEOWNERS, root,
   # docs/CODEOWNERS. Either of the first two satisfies the requirement;
-  # `.github/CODEOWNERS` is the Netresearch standard. The previous GW-07
+  # `.github/CODEOWNERS` is the Lufox standard. The previous GW-07
   # ("root CODEOWNERS as fallback") was redundant info noise — collapsed
   # into GW-06's brace-target.
   - id: GW-06
@@ -108,7 +108,7 @@ mechanical:
     severity: warning
     desc: >-
       CODEOWNERS should exist for automatic review assignments.
-      Netresearch standard: .github/CODEOWNERS (GitHub's primary lookup
+      Lufox standard: .github/CODEOWNERS (GitHub's primary lookup
       location). Root and docs/ are fallbacks per GitHub docs.
 
   # === BRANCH PROTECTION INDICATORS ===
@@ -223,7 +223,7 @@ mechanical:
     severity: info
     desc: >-
       Classic branch protection may apply to admins too. Org default at
-      Netresearch leaves this off so admins keep bypass for emergency
+      Lufox leaves this off so admins keep bypass for emergency
       response; tighten to true only if your policy requires admin
       enforcement. Says nothing about a ruleset-governed branch — read
       `gh api repos/OWNER/REPO/rulesets/ID --jq .bypass_actors` for that.
@@ -272,7 +272,7 @@ mechanical:
     desc: "CONTRIBUTING.md should exist with workflow guidelines"
 
   # === GIT HOOKS ===
-  # Accept all common git-hook framework locations including the Netresearch
+  # Accept all common git-hook framework locations including the Lufox
   # standard `Build/captainhook.json` (configured via composer.json
   # extra.captainhook.config — the official captainhook/hook-installer
   # plugin pattern). Same brace target as TT-71 in typo3-testing-skill.
@@ -281,7 +281,7 @@ mechanical:
     target: "{Build/captainhook.json,captainhook.json,.captainhook/captainhook.json,lefthook.yml,.lefthook.yml,.husky,.pre-commit-config.yaml}"
     severity: warning
     desc: >-
-      A git hook framework config should exist. Netresearch standard for
+      A git hook framework config should exist. Lufox standard for
       TYPO3 extensions: Build/captainhook.json (declared in composer.json
       extra.captainhook.config). Also accepts root captainhook.json,
       lefthook, husky, pre-commit.

@@ -31,11 +31,11 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 
 ### Marketplace (Recommended)
 
-Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
+Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace) once, then browse and install skills:
 
 ```bash
 # Claude Code
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install git-workflow@netresearch-claude-code-marketplace
 ```
 
@@ -45,7 +45,7 @@ Since Claude Code 2.1.157 a plugin directory under your personal skills director
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/git-workflow-skill.git \
+git clone https://github.com/lufox-digital/git-workflow-skill.git \
   ~/.claude/skills/git-workflow
 ```
 
@@ -56,19 +56,19 @@ It loads as `git-workflow@skills-dir` on the next session. Update with `git -C ~
 Install with any [Agent Skills](https://agentskills.io)-compatible agent:
 
 ```bash
-npx skills add https://github.com/netresearch/git-workflow-skill --skill git-workflow
+npx skills add https://github.com/lufox-digital/git-workflow-skill --skill git-workflow
 ```
 
 > **Limitation:** `npx skills` installs `SKILL.md`-based skills only. This repo also ships `hooks`, `commands`, which it does not install — use the marketplace or the skills directory for those.
 
 ### Download Release
 
-Download the [latest release](https://github.com/netresearch/git-workflow-skill/releases/latest) and extract to your agent's skills directory.
+Download the [latest release](https://github.com/lufox-digital/git-workflow-skill/releases/latest) and extract to your agent's skills directory.
 
 ### Git Clone
 
 ```bash
-git clone https://github.com/netresearch/git-workflow-skill.git
+git clone https://github.com/lufox-digital/git-workflow-skill.git
 ```
 
 ### Composer (PHP Projects)
@@ -77,7 +77,7 @@ git clone https://github.com/netresearch/git-workflow-skill.git
 composer require netresearch/git-workflow-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 
 ### npm (Node Projects)
 
@@ -87,7 +87,7 @@ npm install --save-dev \
   github:netresearch/git-workflow-skill
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
 
 ```json
 {
@@ -242,18 +242,18 @@ git commit --amend --no-edit
 
 This repository follows the organisation-wide policies of Lufox:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and how disputes are settled.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and excluded work for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which findings block a pull request, remediation times and how exceptions are recorded.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): where CI and release secrets are stored, who can access them and when they are rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): the accounts that hold admin, maintain and write access to this repository.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and how disputes are settled.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and excluded work for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which findings block a pull request, remediation times and how exceptions are recorded.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): where CI and release secrets are stored, who can access them and when they are rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): the accounts that hold admin, maintain and write access to this repository.
 
 What this repository does to be secure, and what it does not promise, is set out in the [security assurance case](docs/SECURITY-ASSURANCE.md).
 
 Checks that run on pull requests in this repository:
 
 - On every pull request: Skill Validation (`lint.yml`), Eval Validation (`eval-validate.yml`), Skill Tests (`tests.yml`) and Hook Script Tests (`hook-tests.yml`).
-- On pull requests to `main`, additionally: CodeQL for GitHub Actions and Python with the `security-and-quality` queries, Betterleaks secret scanning, zizmor workflow analysis, dependency review (fails on high or critical vulnerabilities), Composer Audit and Opengrep SAST (failure threshold: [organisation SAST rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast)), all from `security.yml`; Harness Verification (`harness-verify.yml`) and Template Drift (`check-template-drift.yml`).
+- On pull requests to `main`, additionally: CodeQL for GitHub Actions and Python with the `security-and-quality` queries, Betterleaks secret scanning, zizmor workflow analysis, dependency review (fails on high or critical vulnerabilities), Composer Audit and Opengrep SAST (failure threshold: [organisation SAST rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)), all from `security.yml`; Harness Verification (`harness-verify.yml`) and Template Drift (`check-template-drift.yml`).
 
 ## License
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
-# validate-skill.sh - Validate Netresearch skill repository structure
+# validate-skill.sh - Validate Lufox skill repository structure
 # Usage: ./validate-skill.sh [repo-root-path]
 #
 # Checks: SKILL.md frontmatter, word count, composer.json, plugin.json,
