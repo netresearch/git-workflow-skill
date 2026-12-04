@@ -10,6 +10,7 @@
 # for the CI/Hook Parity Principle in full.
 #
 # Install once after clone: `pre-commit install --install-hooks`.
+# The local `ty` hook runs `uvx`, so install uv (https://docs.astral.sh/uv/) first.
 # Bypass (use sparingly): `git commit --no-verify`. If you need this often,
 # the hook is wrong — fix it; don't tolerate the bypass.
 
@@ -63,8 +64,9 @@ repos:
         name: ty check
         entry: env -u VIRTUAL_ENV uvx ty check --exclude .skill-repo-tools
         language: system
-        types_or: [python, pyi]
         pass_filenames: false
+        # ty.toml too: a broken configuration must fail before the push.
+        files: '(\.pyi?|(^|/)ty\.toml)$'
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
