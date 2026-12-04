@@ -3,7 +3,7 @@
 
 # Security assurance case — git-workflow-skill
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it and, where one exists, the test that checks it. Reporting a vulnerability: see the [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). Components: [ARCHITECTURE.md](ARCHITECTURE.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it and, where one exists, the test that checks it. Reporting a vulnerability: see the [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). Components: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What the repository ships
 
@@ -51,7 +51,7 @@ The repository ships no server component and no container image. It stores no us
 | A released archive is tampered with | The release workflow publishes a Cosign-signed `SHA256SUMS.txt` and SLSA build-provenance attestations for the archives | `.github/workflows/release.yml` (calls the skill-repo-skill release reusable) |
 | A secret is committed | Betterleaks scans every push to `main` and every pull request to `main` | `.github/workflows/security.yml` |
 | A vulnerable or malicious dependency is added | Dependency review fails on vulnerabilities of severity high or above in a pull request; Composer Audit checks the Composer dependencies; Renovate proposes updates | `.github/workflows/security.yml`, `renovate.json` |
-| Insecure code or workflow patterns | CodeQL analyses the Python code and the workflows with the `security-and-quality` queries (`codeql` job of `security.yml`); Opengrep scans the code (failure threshold: [organisation SAST rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast)); zizmor analyses the workflows; ShellCheck runs on every `*.sh` file and ruff on every Python file in Skill Validation | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
+| Insecure code or workflow patterns | CodeQL analyses the Python code and the workflows with the `security-and-quality` queries (`codeql` job of `security.yml`); Opengrep scans the code (failure threshold: [organisation SAST rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)); zizmor analyses the workflows; ShellCheck runs on every `*.sh` file and ruff on every Python file in Skill Validation | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
 | A regression in a hook or script goes unnoticed | The shell and Python suites under `tests/` run in Skill Tests, the hook unit tests under `scripts/` in Hook Script Tests, on every pull request | `.github/workflows/tests.yml`, `.github/workflows/hook-tests.yml` |
 
 Which of these checks must pass before a pull request can merge is set in the branch protection of `main`, not in this repository.

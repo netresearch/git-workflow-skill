@@ -8,7 +8,7 @@ compatibility: "Requires uv (runs the scripts on Python 3.11 or later), git, gh 
 metadata:
   author: Lufox Digital GmbH
   version: "1.44.0"
-  repository: https://github.com/netresearch/git-workflow-skill
+  repository: https://github.com/lufox-digital/git-workflow-skill
 allowed-tools: Bash(git:*) Bash(gh:*) Read Write
 ---
 
@@ -98,4 +98,4 @@ Before merging: threads resolved, CI green (incl. annotations), rebased, signed,
 
 ---
 
-> **Contributing:** <https://github.com/netresearch/git-workflow-skill>
+> **Contributing:** <https://github.com/lufox-digital/git-workflow-skill>

@@ -3,7 +3,7 @@
 
 # Pull Request Workflow
 
-Covers the PR lifecycle for Netresearch repos: branch and tooling checks
+Covers the PR lifecycle for Lufox repos: branch and tooling checks
 before opening a PR, commit discipline, merge strategies, review-thread
 resolution, and the merge gate. See `references/commit-conventions.md` for
 commit message formatting.
@@ -1403,7 +1403,7 @@ rather than reordering them.
 
 ### Preferred merge strategies (in order)
 
-1. **Rebase + merge commit** (`gh pr merge --merge` after `git rebase origin/main`): linear feature history with an explicit merge point. Preserves signatures. This is the default for Netresearch repos.
+1. **Rebase + merge commit** (`gh pr merge --merge` after `git rebase origin/main`): linear feature history with an explicit merge point. Preserves signatures. This is the default for Lufox repos.
 2. **Fast-forward merge** (local `git merge --ff-only`): when signed commits are required AND only rebase is allowed (see "Signed Commits with Rebase Merge" below).
 3. **Squash**: only when the user explicitly asks.
 
@@ -2923,7 +2923,7 @@ A reusable-workflow caller failed with `startup_failure` and zero jobs. Multiple
 
 > Error calling workflow '...'. The nested job 'preflight' is requesting 'actions: read', but is only allowed 'actions: none'.
 
-Fix: one-line `actions: read` add to the caller's `permissions:` block ([t3x-nr-passkeys-be@0533835](https://github.com/netresearch/t3x-nr-passkeys-be/commit/0533835)). Reading the annotations first would have collapsed a 6-step diagnostic loop into a 2-step fix.
+Fix: one-line `actions: read` add to the caller's `permissions:` block ([t3x-nr-passkeys-be@0533835](https://github.com/lufox-digital/t3x-nr-passkeys-be/commit/0533835)). Reading the annotations first would have collapsed a 6-step diagnostic loop into a 2-step fix.
 
 ### Fixing the failure: reproduce the *exact* job, gate the push on a read verify
 

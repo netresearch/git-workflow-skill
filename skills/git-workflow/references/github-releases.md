@@ -4,7 +4,7 @@
 # GitHub Releases
 
 Release creation and management moved to the
-[`github-release`](https://github.com/netresearch/github-release-skill) skill,
+[`github-release`](https://github.com/lufox-digital/github-release-skill) skill,
 the canonical owner of this content. Invoke that skill for:
 
 - GitHub Immutable Releases (deleted-tag reuse is permanently blocked)

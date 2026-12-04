@@ -20,8 +20,8 @@
         "ai-agent-skill": "skills/git-workflow/SKILL.md"
     },
     "support": {
-        "issues": "https://github.com/netresearch/git-workflow-skill/issues",
-        "source": "https://github.com/netresearch/git-workflow-skill",
-        "security": "https://github.com/netresearch/git-workflow-skill/security"
+        "issues": "https://github.com/lufox-digital/git-workflow-skill/issues",
+        "source": "https://github.com/lufox-digital/git-workflow-skill",
+        "security": "https://github.com/lufox-digital/git-workflow-skill/security"
     }
 }
