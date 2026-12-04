@@ -14,11 +14,16 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from typing import Any
 
 HOOK = Path(__file__).with_name("validate_git_command.py")
 
 _spec = importlib.util.spec_from_file_location("validate_git_command", HOOK)
-hook = importlib.util.module_from_spec(_spec)
+if _spec is None or _spec.loader is None:
+    raise ImportError(f"cannot load {HOOK}")
+# Any: the tests replace module functions (_resolve_commit and others), which
+# a plain ModuleType does not declare.
+hook: Any = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hook)
 
 # Assembled rather than written out, so this file does not itself read as a
