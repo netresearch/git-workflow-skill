@@ -389,7 +389,19 @@
               # shapes are distinguishable by position; keeping this out of the
               # scan is about not mixing a section heading in with the block
               # markers, not about a collision that exists today.
+              # A summary with NO review behind it comes before that fallback:
+              # on the CodeRabbit Free plan the summary carries a Walkthrough
+              # above the head line too, plus a seat-request block saying
+              # "<org> is on CodeRabbit Free, which includes PR summaries. Ask
+              # your admin to upgrade for code reviews." No comment was posted
+              # and no review is coming, so it is neither findings nor clean.
+              # Keyed on that sentence, which is what the NEXT text asserts,
+              # not on the block marker alone. Measured on a private
+              # repository's pull request, 2026-12-05.
               | if $positional != null then $positional
+                elif ([$cr_lines[0:$cr_idx][]
+                       | select(test("which includes PR summaries.*upgrade for code reviews"))] | length) > 0
+                  then "summary-only"
                 elif ([$cr_lines[0:$cr_idx][] | select(test("Walkthrough"))] | length) > 0
                   then "findings"
                 else "unknown" end)
@@ -822,6 +834,9 @@
               + " claiming no bot review was obtainable"
        elif $s.coderabbit_on_head == "findings"
          then " — note CodeRabbit posted actionable comments on THIS head; read them before anything else"
+       elif $s.coderabbit_on_head == "summary-only"
+         then " — note CodeRabbit posted only a PR summary on THIS head: its plan includes no code"
+              + " review, so no CodeRabbit review exists to wait for or to request"
        elif $s.coderabbit_on_head == "rate-limited"
          then " — CodeRabbit refused THIS head as rate limited; it will not catch up on its own"
               + (if $s.coderabbit_retry_at != null

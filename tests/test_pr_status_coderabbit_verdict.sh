@@ -351,6 +351,42 @@ Review finished."
 out="$(run_json)"
 check "coderabbit_on_head" "none" "$(jq -r .coderabbit_on_head <<<"$out")"
 
+# --- case 4i: CodeRabbit Free, a PR summary and no review --------------------
+# On the Free plan CodeRabbit posts a summary with a Walkthrough ABOVE the line
+# naming the head and no block marker at all: the shape case 4e reads as
+# findings. It carries a seat-request block saying the plan includes PR
+# summaries only, so no review exists and none is coming. Reading it as
+# findings sent the operator to look for comments that were never posted.
+# Body copied from a private repository on 2026-12-05, identifiers redacted
+# (see the fixture's source field); driven with the head it names.
+echo "case 4i: a Free-plan summary with no review"
+FREE_FIX="$ROOT/tests/fixtures/coderabbit-summary/free-plan-summary-only.json"
+SAVED_HEAD="$HEAD"
+HEAD="$(jq -r .headRefOid "$FREE_FIX")"
+build_payload "$(jq -r .body "$FREE_FIX")"
+out="$(run_json)"
+text="$(run_text)"
+HEAD="$SAVED_HEAD"
+check "coderabbit_on_head" "summary-only" "$(jq -r .coderabbit_on_head <<<"$out")"
+check "has_review_on_head stays false" "false" "$(jq -r .has_review_on_head <<<"$out")"
+check "next.action is still request-review" "request-review" "$(jq -r .next.action <<<"$out")"
+why="$(jq -r .next.why <<<"$out")"
+if grep -q 'CodeRabbit posted only a PR summary on THIS head' <<<"$why"; then
+    echo "  ok   next.why says CodeRabbit posted only a summary"
+else
+    echo "  FAIL next.why does not say CodeRabbit posted only a summary"; fail=1
+fi
+if grep -qi 'actionable comments' <<<"$why"; then
+    echo "  FAIL next.why claims a review verdict: $why"; fail=1
+else
+    echo "  ok   next.why claims neither findings nor a clean review"
+fi
+if grep -q 'coderabbit=summary-only' <<<"$text"; then
+    echo "  ok   the reviews line names the verdict"
+else
+    echo "  FAIL the reviews line does not name the verdict"; fail=1
+fi
+
 # --- case 5: the bot never posted --------------------------------------------
 echo "case 5: no CodeRabbit comment at all"
 build_payload NONE
