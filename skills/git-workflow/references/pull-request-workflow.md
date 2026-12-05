@@ -316,6 +316,14 @@ These properties decide whether waiting for CodeRabbit is worth anything:
   and `pr-status.sh` still says `reviews: NONE on current head` — identical to
   never having run.
 
+- **On the Free plan it posts a summary and no review.** The summary comment
+  carries a Walkthrough and a block reading `<org> is on CodeRabbit Free, which
+  includes PR summaries. Ask your admin to upgrade for code reviews.`, and no
+  `Actionable comments posted` or `No actionable comments` line. Nothing was
+  reviewed and nothing is coming, so there is nothing to wait for or request;
+  `pr-status.sh` reports it as `coderabbit=summary-only`, never as findings or
+  clean.
+
 - **It skips drafts, and its check still passes.** Unless the repository's
   `.coderabbit.yaml` sets `reviews.auto_review.drafts: true`, a draft PR gets no
   review, its check still reports `pass`, and the summary comment says
@@ -438,7 +446,7 @@ two commits later.
 
 `pr-status.sh` runs the **range-shaped** half of this for you and reports it as
 `coderabbit_on_head` (`clean` · `findings` · `in-progress` · `rate-limited` ·
-`unknown` · `none`),
+`summary-only` · `unknown` · `none`),
 also on the prose `reviews` line as `coderabbit=…`. For `rate-limited` with a
 reset in the block, the JSON adds `coderabbit_retry_at` and the prose line adds
 `(request again after <time>)`. It does not resolve the
